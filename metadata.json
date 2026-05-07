@@ -1,0 +1,8 @@
+{
+  "name": "BEAM, live in the moment",
+  "description": "An interactive 3D globe social network where moments light up the world via GPS and IP positioning.",
+  "requestFramePermissions": [
+    "geolocation"
+  ],
+  "majorCapabilities": []
+}

@@ -1,0 +1,65 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "email": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName"]
+    },
+    "Moment": {
+      "title": "Moment",
+      "description": "A pinned photo/post on the globe",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "userPhoto": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "caption": { "type": "string" },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "city": { "type": "string" },
+        "country": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "visibilityDate": { "type": "string", "format": "date-time" },
+        "giftCount": { "type": "number" },
+        "lightIntensity": { "type": "number" }
+      },
+      "required": ["userId", "lat", "lng", "createdAt"]
+    },
+    "Gift": {
+      "title": "Gift",
+      "description": "Virtual gift sent to a moment",
+      "type": "object",
+      "properties": {
+        "fromUserId": { "type": "string" },
+        "fromUserName": { "type": "string" },
+        "type": { "type": "string", "enum": ["aurora", "beam", "firework"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fromUserId", "type", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/moments/{momentId}": {
+      "schema": "Moment",
+      "description": "Global pins"
+    },
+    "/moments/{momentId}/gifts/{giftId}": {
+      "schema": "Gift",
+      "description": "Gifts sent to moments"
+    }
+  }
+}
